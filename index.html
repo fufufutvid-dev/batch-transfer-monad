@@ -11,263 +11,405 @@
             padding: 0;
             box-sizing: border-box;
         }
-
+        
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
             padding: 20px;
         }
-
+        
         .container {
-            max-width: 800px;
+            max-width: 900px;
             margin: 0 auto;
             background: white;
             border-radius: 20px;
-            padding: 40px;
             box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
         }
-
-        h1 {
-            color: #667eea;
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
             text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2em;
             margin-bottom: 10px;
-            font-size: 2.5em;
         }
-
-        .subtitle {
-            text-align: center;
-            color: #666;
-            margin-bottom: 30px;
-            font-size: 0.9em;
+        
+        .header p {
+            opacity: 0.9;
+            font-size: 0.95em;
         }
-
-        .status {
-            text-align: center;
-            padding: 15px;
-            border-radius: 10px;
-            margin-bottom: 20px;
-            font-weight: bold;
-        }
-
-        .status.disconnected {
-            background: #fee;
-            color: #c33;
-        }
-
-        .status.connected {
-            background: #efe;
-            color: #3c3;
-        }
-
-        .wallet-info {
-            background: #f5f5f5;
-            padding: 15px;
-            border-radius: 10px;
-            margin-bottom: 20px;
+        
+        .contract-info {
+            background: rgba(255,255,255,0.1);
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 0.85em;
             word-break: break-all;
         }
-
-        button {
-            width: 100%;
-            padding: 15px;
-            font-size: 16px;
-            font-weight: bold;
-            border: none;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: all 0.3s;
-            margin-bottom: 15px;
+        
+        .content {
+            padding: 30px;
         }
-
-        .btn-connect {
+        
+        .wallet-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+        
+        .wallet-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
         }
-
-        .btn-connect:hover {
+        
+        .btn-primary:hover:not(:disabled) {
             transform: translateY(-2px);
-            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
         }
-
-        .btn-send {
-            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
             color: white;
         }
-
-        .btn-send:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 20px rgba(245, 87, 108, 0.4);
+        
+        .btn-secondary:hover {
+            background: #5a6268;
         }
-
-        .btn-send:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-            transform: none;
-        }
-
+        
         .form-group {
             margin-bottom: 20px;
         }
-
-        label {
+        
+        .form-group label {
             display: block;
             margin-bottom: 8px;
-            color: #333;
             font-weight: 600;
+            color: #333;
         }
-
-        input, textarea, select {
+        
+        .form-group input, .form-group select, .form-group textarea {
             width: 100%;
             padding: 12px;
             border: 2px solid #e0e0e0;
             border-radius: 8px;
-            font-size: 14px;
+            font-size: 1em;
             transition: border 0.3s;
         }
-
-        input:focus, textarea:focus, select:focus {
+        
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
             outline: none;
             border-color: #667eea;
         }
-
-        textarea {
-            resize: vertical;
+        
+        .form-group textarea {
             min-height: 150px;
             font-family: monospace;
+            resize: vertical;
         }
-
-        .help-text {
-            font-size: 12px;
-            color: #666;
-            margin-top: 5px;
-        }
-
-        .progress {
-            margin-top: 20px;
+        
+        .info-box {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
             padding: 15px;
-            background: #f5f5f5;
-            border-radius: 10px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        
+        .info-box p {
+            margin: 5px 0;
+            font-size: 0.9em;
+        }
+        
+        .info-box code {
+            background: rgba(0,0,0,0.1);
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+        
+        .status {
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
             display: none;
         }
-
-        .progress-item {
-            padding: 8px;
-            margin: 5px 0;
-            border-radius: 5px;
-            font-size: 14px;
-        }
-
-        .progress-item.success {
+        
+        .status.success {
             background: #d4edda;
+            border: 1px solid #c3e6cb;
             color: #155724;
         }
-
-        .progress-item.error {
+        
+        .status.error {
             background: #f8d7da;
+            border: 1px solid #f5c6cb;
             color: #721c24;
         }
-
-        .progress-item.pending {
-            background: #fff3cd;
-            color: #856404;
+        
+        .status.info {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .stat-card .label {
+            font-size: 0.85em;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .stat-card .value {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #667eea;
         }
 
-        .token-type {
+        .mode-toggle {
             display: flex;
             gap: 10px;
             margin-bottom: 20px;
         }
 
-        .token-type button {
+        .mode-btn {
             flex: 1;
             padding: 12px;
-            background: #f0f0f0;
-            color: #333;
-            margin: 0;
+            border: 2px solid #667eea;
+            background: white;
+            color: #667eea;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
         }
 
-        .token-type button.active {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        .mode-btn.active {
+            background: #667eea;
             color: white;
         }
 
-        .token-contract {
+        .token-section {
             display: none;
         }
 
-        .token-contract.show {
+        .token-section.active {
             display: block;
+        }
+
+        .tx-link {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .tx-link:hover {
+            text-decoration: underline;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>🚀 Monad Batch Transfer</h1>
-        <div class="subtitle">Transfer MON atau Token ERC20 ke Multiple Address</div>
-
-        <div id="status" class="status disconnected">
-            Wallet belum terhubung
+        <div class="header">
+            <h1>🚀 Monad Batch Transfer</h1>
+            <p>Transfer MON atau Token ERC-20 ke Multiple Address dalam 1 Transaksi</p>
+            <div class="contract-info">
+                📄 Contract: 0x3311467cc97392cDA8e835A982F8bB8f35c4c81c
+            </div>
         </div>
-
-        <div id="walletInfo" class="wallet-info" style="display:none;">
-            <strong>Address:</strong> <span id="address"></span><br>
-            <strong>Balance:</strong> <span id="balance"></span> MON
-        </div>
-
-        <button id="connectBtn" class="btn-connect">Connect Wallet</button>
-
-        <div id="transferForm" style="display:none;">
-            <div class="token-type">
-                <button id="nativeBtn" class="active" onclick="switchTokenType('native')">Native MON</button>
-                <button id="tokenBtn" onclick="switchTokenType('token')">ERC20 Token</button>
+        
+        <div class="content">
+            <div class="wallet-section">
+                <div class="wallet-info">
+                    <div>
+                        <strong>Status:</strong> <span id="walletStatus">Tidak Terhubung</span><br>
+                        <span id="walletAddress"></span>
+                    </div>
+                    <button class="btn btn-primary" id="connectBtn" onclick="connectWallet()">Connect Wallet</button>
+                </div>
             </div>
 
-            <div id="tokenContract" class="form-group token-contract">
-                <label>Token Contract Address</label>
-                <input type="text" id="contractAddress" placeholder="0x...">
-                <div class="help-text">Masukkan alamat contract token ERC20</div>
+            <div class="mode-toggle">
+                <button class="mode-btn active" onclick="switchMode('native')">Transfer Native MON</button>
+                <button class="mode-btn" onclick="switchMode('token')">Transfer ERC-20 Token</button>
             </div>
 
-            <div class="form-group">
-                <label>Daftar Penerima</label>
-                <textarea id="recipients" placeholder="Format: address,amount&#x0A;0x123...,1.5&#x0A;0x456...,2.0&#x0A;0x789...,0.5"></textarea>
-                <div class="help-text">Format: address,amount (satu per baris)</div>
+            <!-- Native MON Section -->
+            <div class="token-section active" id="nativeSection">
+                <div class="info-box">
+                    <strong>📝 Format Input:</strong>
+                    <p>Masukkan satu alamat per baris dengan format:</p>
+                    <p><code>0xAlamat,Jumlah</code></p>
+                    <p>Contoh: <code>0x1234...5678,10.5</code></p>
+                </div>
+
+                <div class="form-group">
+                    <label>Daftar Penerima (Address,Amount)</label>
+                    <textarea id="recipientsNative" placeholder="0x1234567890123456789012345678901234567890,10&#10;0xabcdefabcdefabcdefabcdefabcdefabcdefabcd,5.5"></textarea>
+                </div>
+
+                <div class="stats" id="statsNative">
+                    <div class="stat-card">
+                        <div class="label">Total Penerima</div>
+                        <div class="value" id="totalRecipientsNative">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="label">Total Amount</div>
+                        <div class="value" id="totalAmountNative">0 MON</div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" style="width: 100%;" onclick="executeBatchTransferNative()">
+                    🚀 Kirim Batch Transfer MON
+                </button>
             </div>
 
-            <button id="sendBtn" class="btn-send" onclick="batchTransfer()">Kirim Batch Transfer</button>
+            <!-- ERC-20 Token Section -->
+            <div class="token-section" id="tokenSection">
+                <div class="info-box">
+                    <strong>📝 Format Input:</strong>
+                    <p>1. Masukkan alamat token contract</p>
+                    <p>2. <strong style="color: #d32f2f;">PENTING: Approve token ke contract terlebih dahulu!</strong></p>
+                    <p>3. Masukkan daftar penerima dengan format: <code>0xAlamat,Jumlah</code></p>
+                </div>
 
-            <div id="progress" class="progress"></div>
+                <div class="form-group">
+                    <label>Alamat Token Contract</label>
+                    <input type="text" id="tokenAddress" placeholder="0x..." />
+                </div>
+
+                <div class="form-group">
+                    <label>Daftar Penerima (Address,Amount)</label>
+                    <textarea id="recipientsToken" placeholder="0x1234567890123456789012345678901234567890,100&#10;0xabcdefabcdefabcdefabcdefabcdefabcdefabcd,50"></textarea>
+                </div>
+
+                <div class="stats" id="statsToken">
+                    <div class="stat-card">
+                        <div class="label">Total Penerima</div>
+                        <div class="value" id="totalRecipientsToken">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="label">Total Amount</div>
+                        <div class="value" id="totalAmountToken">0</div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" style="width: 100%;" onclick="executeBatchTransferToken()">
+                    🚀 Kirim Batch Transfer Token
+                </button>
+            </div>
+
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Memproses transaksi...</p>
+            </div>
+
+            <div class="status" id="status"></div>
         </div>
     </div>
 
     <script>
         const MONAD_CHAIN_ID = 143;
         const MONAD_RPC = 'https://rpc1.monad.xyz';
+        const CONTRACT_ADDRESS = '0x3311467cc97392cDA8e835A982F8bB8f35c4c81c';
         
         let provider;
         let signer;
         let userAddress;
-        let tokenType = 'native'; // 'native' or 'token'
+        let contract;
 
+        // Contract ABI
+        const CONTRACT_ABI = [
+            "function batchTransferNative(address[] calldata recipients, uint256[] calldata amounts) external payable",
+            "function batchTransferToken(address token, address[] calldata recipients, uint256[] calldata amounts) external",
+            "function batchTransferNativeEqual(address[] calldata recipients, uint256 amountEach) external payable",
+            "function batchTransferTokenEqual(address token, address[] calldata recipients, uint256 amountEach) external"
+        ];
+
+        // ERC-20 ABI minimal
         const ERC20_ABI = [
-            "function transfer(address to, uint256 amount) returns (bool)",
-            "function balanceOf(address owner) view returns (uint256)",
-            "function decimals() view returns (uint8)"
+            "function approve(address spender, uint256 amount) returns (bool)",
+            "function allowance(address owner, address spender) view returns (uint256)",
+            "function balanceOf(address account) view returns (uint256)",
+            "function decimals() view returns (uint8)",
+            "function symbol() view returns (string)"
         ];
 
         async function connectWallet() {
             try {
                 if (typeof window.ethereum === 'undefined') {
-                    alert('MetaMask tidak terdeteksi! Silakan install MetaMask terlebih dahulu.');
+                    showStatus('error', 'MetaMask tidak terdeteksi! Silakan install MetaMask terlebih dahulu.');
                     return;
                 }
 
-                await window.ethereum.request({ method: 'eth_requestAccounts' });
                 provider = new ethers.BrowserProvider(window.ethereum);
                 
-                const network = await provider.getNetwork();
+                await window.ethereum.request({ method: 'eth_requestAccounts' });
                 
+                const network = await provider.getNetwork();
                 if (Number(network.chainId) !== MONAD_CHAIN_ID) {
                     try {
                         await window.ethereum.request({
@@ -288,200 +430,237 @@
                                     },
                                     rpcUrls: [MONAD_RPC],
                                     blockExplorerUrls: ['https://explorer.monad.xyz']
-                                }]
+                                }],
                             });
                         } else {
                             throw switchError;
                         }
                     }
-                    provider = new ethers.BrowserProvider(window.ethereum);
                 }
 
                 signer = await provider.getSigner();
                 userAddress = await signer.getAddress();
                 
-                const balance = await provider.getBalance(userAddress);
-                const balanceInMon = ethers.formatEther(balance);
-
-                document.getElementById('status').className = 'status connected';
-                document.getElementById('status').textContent = 'Wallet Terhubung ✓';
-                document.getElementById('walletInfo').style.display = 'block';
-                document.getElementById('address').textContent = userAddress;
-                document.getElementById('balance').textContent = parseFloat(balanceInMon).toFixed(4);
-                document.getElementById('connectBtn').style.display = 'none';
-                document.getElementById('transferForm').style.display = 'block';
-
+                contract = new ethers.Contract(CONTRACT_ADDRESS, CONTRACT_ABI, signer);
+                
+                document.getElementById('walletStatus').textContent = 'Terhubung ✅';
+                document.getElementById('walletAddress').textContent = `${userAddress.slice(0, 6)}...${userAddress.slice(-4)}`;
+                document.getElementById('connectBtn').textContent = 'Terhubung ✅';
+                document.getElementById('connectBtn').disabled = true;
+                
+                showStatus('success', 'Wallet berhasil terhubung ke Monad Mainnet!');
             } catch (error) {
-                console.error('Error connecting wallet:', error);
-                alert('Gagal menghubungkan wallet: ' + error.message);
+                console.error(error);
+                showStatus('error', 'Gagal menghubungkan wallet: ' + error.message);
             }
         }
 
-        function switchTokenType(type) {
-            tokenType = type;
-            document.getElementById('nativeBtn').classList.remove('active');
-            document.getElementById('tokenBtn').classList.remove('active');
+        function switchMode(mode) {
+            const btns = document.querySelectorAll('.mode-btn');
+            const sections = document.querySelectorAll('.token-section');
             
-            if (type === 'native') {
-                document.getElementById('nativeBtn').classList.add('active');
-                document.getElementById('tokenContract').classList.remove('show');
+            btns.forEach(btn => btn.classList.remove('active'));
+            sections.forEach(section => section.classList.remove('active'));
+            
+            if (mode === 'native') {
+                btns[0].classList.add('active');
+                document.getElementById('nativeSection').classList.add('active');
             } else {
-                document.getElementById('tokenBtn').classList.add('active');
-                document.getElementById('tokenContract').classList.add('show');
+                btns[1].classList.add('active');
+                document.getElementById('tokenSection').classList.add('active');
             }
         }
 
-        async function batchTransfer() {
-            const recipientsText = document.getElementById('recipients').value.trim();
+        function parseRecipients(text) {
+            const lines = text.trim().split('\n');
+            const recipients = [];
             
-            if (!recipientsText) {
-                alert('Masukkan daftar penerima!');
+            for (let line of lines) {
+                line = line.trim();
+                if (!line) continue;
+                
+                const parts = line.split(',');
+                if (parts.length !== 2) continue;
+                
+                const address = parts[0].trim();
+                const amount = parts[1].trim();
+                
+                if (!ethers.isAddress(address)) continue;
+                
+                recipients.push({ address, amount });
+            }
+            
+            return recipients;
+        }
+
+        document.getElementById('recipientsNative').addEventListener('input', function() {
+            const recipients = parseRecipients(this.value);
+            const total = recipients.reduce((sum, r) => sum + parseFloat(r.amount || 0), 0);
+            
+            document.getElementById('totalRecipientsNative').textContent = recipients.length;
+            document.getElementById('totalAmountNative').textContent = total.toFixed(4) + ' MON';
+        });
+
+        document.getElementById('recipientsToken').addEventListener('input', function() {
+            const recipients = parseRecipients(this.value);
+            const total = recipients.reduce((sum, r) => sum + parseFloat(r.amount || 0), 0);
+            
+            document.getElementById('totalRecipientsToken').textContent = recipients.length;
+            document.getElementById('totalAmountToken').textContent = total.toFixed(4);
+        });
+
+        async function executeBatchTransferNative() {
+            if (!signer || !contract) {
+                showStatus('error', 'Silakan hubungkan wallet terlebih dahulu!');
                 return;
             }
 
-            if (tokenType === 'token') {
-                const contractAddress = document.getElementById('contractAddress').value.trim();
-                if (!contractAddress || !ethers.isAddress(contractAddress)) {
-                    alert('Masukkan alamat contract token yang valid!');
-                    return;
-                }
+            const recipientsText = document.getElementById('recipientsNative').value;
+            const recipients = parseRecipients(recipientsText);
+
+            if (recipients.length === 0) {
+                showStatus('error', 'Tidak ada penerima yang valid!');
+                return;
             }
 
-            const lines = recipientsText.split('\n').filter(line => line.trim());
-            const recipients = [];
-
-            for (let line of lines) {
-                const parts = line.split(',').map(p => p.trim());
-                if (parts.length !== 2) {
-                    alert('Format salah pada baris: ' + line);
-                    return;
-                }
-                
-                const [address, amount] = parts;
-                if (!ethers.isAddress(address)) {
-                    alert('Alamat tidak valid: ' + address);
-                    return;
-                }
-                
-                if (isNaN(amount) || parseFloat(amount) <= 0) {
-                    alert('Jumlah tidak valid: ' + amount);
-                    return;
-                }
-
-                recipients.push({ address, amount });
+            if (recipients.length > 200) {
+                showStatus('error', 'Maksimal 200 penerima per transaksi!');
+                return;
             }
-
-            document.getElementById('sendBtn').disabled = true;
-            const progressDiv = document.getElementById('progress');
-            progressDiv.style.display = 'block';
-            progressDiv.innerHTML = '<strong>Memulai transfer...</strong>';
 
             try {
-                if (tokenType === 'native') {
-                    await batchTransferNative(recipients, progressDiv);
+                showLoading(true);
+                showStatus('info', 'Mempersiapkan batch transfer...');
+
+                const addresses = recipients.map(r => r.address);
+                const amounts = recipients.map(r => ethers.parseEther(r.amount));
+                const totalAmount = amounts.reduce((a, b) => a + b, 0n);
+
+                showStatus('info', `Mengirim ${recipients.length} transfers dengan total ${ethers.formatEther(totalAmount)} MON...`);
+
+                const tx = await contract.batchTransferNative(addresses, amounts, { 
+                    value: totalAmount
+                });
+
+                showStatus('info', `Transaksi terkirim! Hash: ${tx.hash}`);
+                
+                const receipt = await tx.wait();
+                
+                showLoading(false);
+                showStatus('success', `✅ Batch transfer berhasil!\n\nHash: ${tx.hash}\nGas Used: ${receipt.gasUsed.toString()}\nTotal Transfer: ${recipients.length} alamat\n\n<a href="https://explorer.monad.xyz/tx/${tx.hash}" target="_blank" class="tx-link">Lihat di Explorer →</a>`);
+                
+                document.getElementById('recipientsNative').value = '';
+                document.getElementById('totalRecipientsNative').textContent = '0';
+                document.getElementById('totalAmountNative').textContent = '0 MON';
+                
+            } catch (error) {
+                showLoading(false);
+                console.error(error);
+                let errorMsg = 'Gagal melakukan batch transfer: ';
+                if (error.code === 'INSUFFICIENT_FUNDS') {
+                    errorMsg += 'Saldo MON tidak cukup!';
+                } else if (error.message) {
+                    errorMsg += error.message;
                 } else {
-                    await batchTransferToken(recipients, progressDiv);
+                    errorMsg += 'Unknown error';
                 }
-            } catch (error) {
-                console.error('Error:', error);
-                progressDiv.innerHTML += `<div class="progress-item error">Error: ${error.message}</div>`;
+                showStatus('error', errorMsg);
             }
-
-            document.getElementById('sendBtn').disabled = false;
         }
 
-        async function batchTransferNative(recipients, progressDiv) {
-            for (let i = 0; i < recipients.length; i++) {
-                const { address, amount } = recipients[i];
-                
-                progressDiv.innerHTML += `<div class="progress-item pending" id="tx-${i}">
-                    [${i + 1}/${recipients.length}] Mengirim ${amount} MON ke ${address.substring(0, 10)}...
-                </div>`;
-
-                try {
-                    const tx = await signer.sendTransaction({
-                        to: address,
-                        value: ethers.parseEther(amount)
-                    });
-
-                    document.getElementById(`tx-${i}`).className = 'progress-item pending';
-                    document.getElementById(`tx-${i}`).textContent = 
-                        `[${i + 1}/${recipients.length}] Menunggu konfirmasi... TX: ${tx.hash.substring(0, 20)}...`;
-
-                    await tx.wait();
-
-                    document.getElementById(`tx-${i}`).className = 'progress-item success';
-                    document.getElementById(`tx-${i}`).textContent = 
-                        `[${i + 1}/${recipients.length}] ✓ Berhasil kirim ${amount} MON ke ${address.substring(0, 10)}...`;
-
-                } catch (error) {
-                    document.getElementById(`tx-${i}`).className = 'progress-item error';
-                    document.getElementById(`tx-${i}`).textContent = 
-                        `[${i + 1}/${recipients.length}] ✗ Gagal: ${error.message}`;
-                }
+        async function executeBatchTransferToken() {
+            if (!signer || !contract) {
+                showStatus('error', 'Silakan hubungkan wallet terlebih dahulu!');
+                return;
             }
 
-            progressDiv.innerHTML += '<div class="progress-item success"><strong>Selesai!</strong></div>';
+            const tokenAddress = document.getElementById('tokenAddress').value.trim();
+            const recipientsText = document.getElementById('recipientsToken').value;
             
-            const balance = await provider.getBalance(userAddress);
-            document.getElementById('balance').textContent = parseFloat(ethers.formatEther(balance)).toFixed(4);
-        }
+            if (!ethers.isAddress(tokenAddress)) {
+                showStatus('error', 'Alamat token tidak valid!');
+                return;
+            }
 
-        async function batchTransferToken(recipients, progressDiv) {
-            const contractAddress = document.getElementById('contractAddress').value.trim();
-            const tokenContract = new ethers.Contract(contractAddress, ERC20_ABI, signer);
-            
-            let decimals;
+            const recipients = parseRecipients(recipientsText);
+
+            if (recipients.length === 0) {
+                showStatus('error', 'Tidak ada penerima yang valid!');
+                return;
+            }
+
+            if (recipients.length > 200) {
+                showStatus('error', 'Maksimal 200 penerima per transaksi!');
+                return;
+            }
+
             try {
-                decimals = await tokenContract.decimals();
-            } catch (error) {
-                throw new Error('Gagal membaca contract token. Pastikan alamat contract benar.');
-            }
+                showLoading(true);
+                showStatus('info', 'Mempersiapkan batch transfer token...');
 
-            for (let i = 0; i < recipients.length; i++) {
-                const { address, amount } = recipients[i];
+                const tokenContract = new ethers.Contract(tokenAddress, ERC20_ABI, signer);
                 
-                progressDiv.innerHTML += `<div class="progress-item pending" id="tx-${i}">
-                    [${i + 1}/${recipients.length}] Mengirim ${amount} token ke ${address.substring(0, 10)}...
-                </div>`;
+                const decimals = await tokenContract.decimals();
+                const symbol = await tokenContract.symbol();
 
-                try {
-                    const amountInWei = ethers.parseUnits(amount, decimals);
-                    const tx = await tokenContract.transfer(address, amountInWei);
+                showStatus('info', `Token: ${symbol} (${decimals} decimals)`);
 
-                    document.getElementById(`tx-${i}`).className = 'progress-item pending';
-                    document.getElementById(`tx-${i}`).textContent = 
-                        `[${i + 1}/${recipients.length}] Menunggu konfirmasi... TX: ${tx.hash.substring(0, 20)}...`;
+                const addresses = recipients.map(r => r.address);
+                const amounts = recipients.map(r => ethers.parseUnits(r.amount, decimals));
+                const totalAmount = amounts.reduce((a, b) => a + b, 0n);
 
-                    await tx.wait();
-
-                    document.getElementById(`tx-${i}`).className = 'progress-item success';
-                    document.getElementById(`tx-${i}`).textContent = 
-                        `[${i + 1}/${recipients.length}] ✓ Berhasil kirim ${amount} token ke ${address.substring(0, 10)}...`;
-
-                } catch (error) {
-                    document.getElementById(`tx-${i}`).className = 'progress-item error';
-                    document.getElementById(`tx-${i}`).textContent = 
-                        `[${i + 1}/${recipients.length}] ✗ Gagal: ${error.message}`;
+                // Check allowance
+                const allowance = await tokenContract.allowance(userAddress, CONTRACT_ADDRESS);
+                
+                if (allowance < totalAmount) {
+                    showStatus('info', `Approve diperlukan! Total: ${ethers.formatUnits(totalAmount, decimals)} ${symbol}`);
+                    
+                    const approveTx = await tokenContract.approve(CONTRACT_ADDRESS, totalAmount);
+                    showStatus('info', 'Menunggu approval...');
+                    await approveTx.wait();
+                    showStatus('success', 'Approval berhasil! ✅');
                 }
-            }
 
-            progressDiv.innerHTML += '<div class="progress-item success"><strong>Selesai!</strong></div>';
+                showStatus('info', `Mengirim ${recipients.length} transfers...`);
+
+                const tx = await contract.batchTransferToken(tokenAddress, addresses, amounts);
+
+                showStatus('info', `Transaksi terkirim! Hash: ${tx.hash}`);
+                
+                const receipt = await tx.wait();
+                
+                showLoading(false);
+                showStatus('success', `✅ Batch transfer token berhasil!\n\nHash: ${tx.hash}\nToken: ${symbol}\nGas Used: ${receipt.gasUsed.toString()}\nTotal Transfer: ${recipients.length} alamat\n\n<a href="https://explorer.monad.xyz/tx/${tx.hash}" target="_blank" class="tx-link">Lihat di Explorer →</a>`);
+                
+                document.getElementById('recipientsToken').value = '';
+                document.getElementById('totalRecipientsToken').textContent = '0';
+                document.getElementById('totalAmountToken').textContent = '0';
+                
+            } catch (error) {
+                showLoading(false);
+                console.error(error);
+                let errorMsg = 'Gagal melakukan batch transfer: ';
+                if (error.message.includes('insufficient allowance')) {
+                    errorMsg += 'Allowance tidak cukup! Silakan approve token terlebih dahulu.';
+                } else if (error.message) {
+                    errorMsg += error.message;
+                } else {
+                    errorMsg += 'Unknown error';
+                }
+                showStatus('error', errorMsg);
+            }
         }
 
-        document.getElementById('connectBtn').addEventListener('click', connectWallet);
+        function showStatus(type, message) {
+            const statusDiv = document.getElementById('status');
+            statusDiv.className = 'status ' + type;
+            statusDiv.innerHTML = message;
+            statusDiv.style.display = 'block';
+        }
 
-        window.ethereum?.on('accountsChanged', (accounts) => {
-            if (accounts.length === 0) {
-                location.reload();
-            } else {
-                connectWallet();
-            }
-        });
-
-        window.ethereum?.on('chainChanged', () => {
-            location.reload();
-        });
+        function showLoading(show) {
+            document.getElementById('loading').style.display = show ? 'block' : 'none';
+        }
     </script>
 </body>
 </html>
